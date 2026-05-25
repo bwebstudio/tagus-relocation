@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tagus-deep: #0F2A44;
+  --tagus-river: #2C5282;
+  --tagus-gold: #C9A961;
+  --tagus-ivory: #F8F4ED;
+  --tagus-stone: #2D2D2D;
+  --tagus-mist: #E8E4DD;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-deep: var(--tagus-deep);
+  --color-river: var(--tagus-river);
+  --color-gold: var(--tagus-gold);
+  --color-ivory: var(--tagus-ivory);
+  --color-stone: var(--tagus-stone);
+  --color-mist: var(--tagus-mist);
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background: var(--tagus-ivory);
+    color: var(--tagus-stone);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::selection {
+  background: var(--tagus-gold);
+  color: var(--tagus-deep);
 }
